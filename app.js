@@ -1,11 +1,13 @@
 import express from "express";
-import gamesRouter from "./routers/gamesRouter.js";                    // importazione del router per la sezione giochi dell'API
+import gamesRouter from "./routers/gamesRouter.js";   
+import categoriesRouter from "./routers/categoriesRouter.js";
 import errorHandler from "./middlewares/errorHandler.js";
 import notFound from "./middlewares/notFound.js";
 import cors from "cors";
 
 const app = express();                                                  // creazione di un'istanza dell'applicazione Express
 const port = process.env.APP_PORT || 4000;                              // definizione della porta del server, con valore di default 4000 se non è specificata nella variabile d'ambiente APP_PORT
+
 
 app.use(
   cors({
@@ -19,7 +21,8 @@ app.get("/", (req, res) => {                                            // defin
 
 
 app.use(express.json());                                            //abilita il parsing di JSON per le richieste in entrata           
-app.use("/games", gamesRouter);                                        // utilizzo del router per gestire le richieste alla route /games
+app.use("/games", gamesRouter);    
+app.use("/categories", categoriesRouter)                                    // utilizzo del router per gestire le richieste alla route /games
 
 
 app.use(notFound);
