@@ -9,11 +9,14 @@ const app = express();                                                  // creaz
 const port = process.env.APP_PORT || 4000;                              // definizione della porta del server, con valore di default 4000 se non è specificata nella variabile d'ambiente APP_PORT
 
 
+
 app.use(
   cors({
     origin: 'http://localhost:5173'
   })
 )
+
+app.use(express.static('public'));                                   // utilizzo del middleware per servire file a cui tutti hanno accesso
 
 app.get("/", (req, res) => {                                            // definizione di una route per la home page dell'API
   res.send("My project's API home page!");
