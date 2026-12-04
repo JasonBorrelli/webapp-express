@@ -77,6 +77,8 @@ export async function store(req, res) {
 
 export async function update(req, res) {
   const id = Number(req.params.id);
+  const image = req.file ? `/upload/${req.file.filename}` : null;
+
   if (!Number.isInteger(id)) return sendError(res, 400, 'Invalid game id'); 
 
   const { name, description, price, categoryId } = req.body;
@@ -85,7 +87,7 @@ export async function update(req, res) {
   
     const category = await prisma.category.findUnique({
       where: {
-        id: categoryId,
+        id: Number(categoryId),
       }  
     });
     if (!categoryId) {
@@ -101,7 +103,7 @@ export async function update(req, res) {
       name,
       description,
       price: price !== undefined ? Number(price) : undefined,
-      categoryId,
+      categoryId: categoryId ? Number(categoryId) : undefined
     },
     include: { category: true },
   });
