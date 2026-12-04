@@ -1,5 +1,7 @@
 import express from "express";
 import { destroy, index, show, store, update } from "../controllers/gamesController.js";
+import upload from "../middlewares/upload.js";
+
 
 const router = express.Router();
 
@@ -21,10 +23,10 @@ router.get("/", index);
 router.get("/:id", show);
 
 // STORE - crea un gioco (Create)
-router.post("/", store);
+router.post("/",upload.single('image') ,store);
 
 // UPDATE - modifica un gioco (Update)
-router.patch("/:id", update);
+router.patch("/:id",upload.single('image'), update);
 
 // DESTROY - elimina un gioco (Delete)
 router.delete("/:id", destroy);

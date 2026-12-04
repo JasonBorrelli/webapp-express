@@ -49,6 +49,16 @@ export async function show(req, res) {   const id = Number(req.params.id);
 
 export async function store(req, res) {
     const { name, description, price, categoryId } = req.body;
+    const image = req.file ? `/upload/${req.file.filename}` : null;
+
+     const category = await prisma.category.findUnique({
+      where: {
+        id: Number(categoryId),
+      }  
+    });
+    if (!category) {
+      return sendError(res, 400, 'categoria non valida');
+    } 
 
   // INSERT INTO game (...) VALUES (...)
   const newGame = await prisma.game.create({
@@ -57,6 +67,7 @@ export async function store(req, res) {
       description,
       price: Number(price),
       categoryId: Number(categoryId),
+      image
     },
     include: { category: true },
   });
