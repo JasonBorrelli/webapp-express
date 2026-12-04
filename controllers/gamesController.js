@@ -103,7 +103,8 @@ export async function update(req, res) {
       name,
       description,
       price: price !== undefined ? Number(price) : undefined,
-      categoryId: categoryId ? Number(categoryId) : undefined
+      categoryId: categoryId ? Number(categoryId) : undefined,
+      image,
     },
     include: { category: true },
   });
