@@ -1,4 +1,7 @@
+import path from "path";
 import prisma from "../libs/prismaClient.js";
+import fs from 'fs/promises';
+
 
 
 
@@ -78,7 +81,7 @@ export async function store(req, res) {
 
 export async function update(req, res) {
   const id = Number(req.params.id);
-  const image = req.file ? `/upload/${req.file.filename}` : null;
+  const image = req.file ? `/upload/${req.file.filename}` : undefined;
 
   if (!Number.isInteger(id)) return sendError(res, 400, 'Invalid game id'); 
 
@@ -92,7 +95,7 @@ export async function update(req, res) {
       }  
     });
     if (!categoryId) {
-      sendError(res, 400, '_Invalid category id');
+      sendError(res, 400, 'Invalid category id');
       return;
     }
   }
@@ -116,8 +119,23 @@ export async function update(req, res) {
 export async function destroy(req, res) {
   const id = Number(req.params.id);
 
+  if (!Number.isInteger(id)) {
+    return sendError(res, 400, 'invalid game id')
+  }
+
+  const game = await prisma.game.findUnique({
+    where:{id}
+  })
+  if (!game) {
+    return sendError(res, 404, 'Gioco non trovato')
+  }
+
   // DELETE from game where id = ?
   await prisma.game.delete({ where: { id } });
+
+  if (game.image) {
+    await fs.unlink(path.join(process.cwd(),'public', game.image))
+  }
 
   res.status(204).send();
 }
