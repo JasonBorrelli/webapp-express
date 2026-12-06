@@ -22,6 +22,7 @@ export async function index(req, res) {
       name: true,
       price: true,
       category: true,
+      image: true,
     },
     where: categoryId ? { categoryId: Number(categoryId) } : undefined,
     take: limit ? Number(limit) : undefined,
