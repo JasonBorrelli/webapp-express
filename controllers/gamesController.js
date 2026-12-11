@@ -94,7 +94,7 @@ export async function update(req, res) {
         id: Number(categoryId),
       }  
     });
-    if (!categoryId) {
+    if (!category) {
       sendError(res, 400, 'Invalid category id');
       return;
     }
