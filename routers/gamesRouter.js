@@ -1,6 +1,7 @@
 import express from "express";
 import { destroy, index, show, store, update } from "../controllers/gamesController.js";
 import upload from "../middlewares/upload.js";
+import { checkJwt, isOwner } from "../middlewares/auth.js";
 
 
 const router = express.Router();
@@ -23,13 +24,13 @@ router.get("/", index);
 router.get("/:id", show);
 
 // STORE - crea un gioco (Create)
-router.post("/",upload.single('image') ,store);
+router.post("/", checkJwtwt, isOwner, upload.single('image'), store);
 
 // UPDATE - modifica un gioco (Update)
-router.patch("/:id",upload.single('image'), update);
+router.patch("/:id", checkJwt, isOwner, upload.single('image'), update);
 
 // DESTROY - elimina un gioco (Delete)
-router.delete("/:id", destroy);
+router.delete("/:id", checkJwt, isOwner, destroy);
 
 
 export default router;
