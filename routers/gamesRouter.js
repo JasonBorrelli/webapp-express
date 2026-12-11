@@ -24,7 +24,7 @@ router.get("/", index);
 router.get("/:id", show);
 
 // STORE - crea un gioco (Create)
-router.post("/", checkJwtwt, isOwner, upload.single('image'), store);
+router.post("/", checkJwt, isOwner, upload.single('image'), store);
 
 // UPDATE - modifica un gioco (Update)
 router.patch("/:id", checkJwt, isOwner, upload.single('image'), update);
